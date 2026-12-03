@@ -31,6 +31,7 @@ export const footerPages = [
   { label: 'Developers / API', href: '/developers' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Privacy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
 ] as const
 
 export const industries = [

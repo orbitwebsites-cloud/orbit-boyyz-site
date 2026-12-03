@@ -22,9 +22,9 @@ import { emailCheckLabel } from '@/lib/emailCheck'
 import { MQ } from '@/lib/motion/tokens'
 import { BookTrust } from './BookTrust'
 
-type Answers = Record<BookAnswerKey, string> & { name: string; business: string; phone: string; email: string; notes: string }
+type Answers = Record<BookAnswerKey, string> & { name: string; business: string; phone: string; email: string; notes: string; heard: string }
 
-const EMPTY: Answers = { owner: '', spending: '', need: '', name: '', business: '', phone: '', email: '', notes: '' }
+const EMPTY: Answers = { owner: '', spending: '', need: '', name: '', business: '', phone: '', email: '', notes: '', heard: '' }
 const LETTERS = 'ABCDEF'
 
 const digits = (value: string) => value.replace(/\D/g, '')
@@ -195,6 +195,7 @@ export default function BookFlow({ flow = marketingBookFlow }: { flow?: BookFlow
           [labels.spending.replace(/ /g, '_')]: answers.spending,
           [labels.need.replace(/ /g, '_')]: answers.need,
           notes_from_form: answers.notes.trim(),
+          how_heard_about_us: answers.heard.trim(),
           email_check: emailCheckLabel(check),
           details: `Booked through ${flow.path}. ${summary(answers, flow)}`,
           ...(src ? { link_source: src } : {}),
@@ -213,6 +214,7 @@ export default function BookFlow({ flow = marketingBookFlow }: { flow?: BookFlow
           email,
           email_check: emailCheckLabel(check),
           'anything we should know': answers.notes.trim() || '(left blank)',
+          'how did you hear about us': answers.heard.trim() || '(left blank)',
           ...(src ? { 'link source': src } : {}),
         }
         const post = (url: string, body: unknown) =>
@@ -356,6 +358,10 @@ export default function BookFlow({ flow = marketingBookFlow }: { flow?: BookFlow
                 <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-fg">
                   Privacy policy
                 </Link>
+                {' · '}
+                <Link href="/terms" className="underline decoration-1 underline-offset-4 hover:text-fg">
+                  Terms
+                </Link>
               </p>
 
               <div className="mt-9 grid w-full gap-x-8 gap-y-7 sm:grid-cols-2">
@@ -394,6 +400,21 @@ export default function BookFlow({ flow = marketingBookFlow }: { flow?: BookFlow
                     onChange={(e) => set('notes', e.target.value)}
                     readOnly={locked}
                     maxLength={400}
+                    className={`${fieldClass} mt-2`}
+                  />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="alabel text-muted">
+                    How did you hear about us? <span className="text-dim">Optional</span>
+                  </span>
+                  <input
+                    id="book-heard"
+                    value={answers.heard}
+                    onChange={(e) => set('heard', e.target.value)}
+                    readOnly={locked}
+                    maxLength={120}
+                    autoComplete="off"
+                    placeholder="X, LinkedIn, a referral, Google…"
                     className={`${fieldClass} mt-2`}
                   />
                 </label>

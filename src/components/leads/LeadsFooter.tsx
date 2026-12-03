@@ -29,9 +29,19 @@ export function LeadsFooter() {
             </a>
           </address>
         </div>
-        <p className="font-mono text-xs tracking-[0.12em] text-dim">
-          © {YEAR} {leadsContact.brand}
-        </p>
+        <div className="flex flex-col gap-3 md:items-end">
+          <p className="flex gap-5 text-sm">
+            <a href="https://orbitboyzz.com/privacy" className="link-u text-muted hover:text-fg">
+              Privacy
+            </a>
+            <a href="https://orbitboyzz.com/terms" className="link-u text-muted hover:text-fg">
+              Terms
+            </a>
+          </p>
+          <p className="font-mono text-xs tracking-[0.12em] text-dim">
+            © {YEAR} {leadsContact.brand}
+          </p>
+        </div>
       </div>
       <FooterWordmark />
     </footer>

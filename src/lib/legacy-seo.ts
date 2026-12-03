@@ -216,6 +216,11 @@ export const legacyPageMeta: Record<string, { title: string; description: string
     description:
       'How Orbit Websites (OrbitBoyzz) collects, uses, and protects information submitted through orbitboyzz.com, including forms, analytics, and third-party services.',
   },
+  '/terms': {
+    title: 'Terms of Service | Orbit Websites',
+    description:
+      'Terms for using orbitboyzz.com and for Orbit Websites (OrbitBoyzz) services, including lead lists: how data is sourced, acceptable use, and what we do and do not promise.',
+  },
   '/developers': {
     title: 'Developer & API Docs | Orbit Websites',
     description:
