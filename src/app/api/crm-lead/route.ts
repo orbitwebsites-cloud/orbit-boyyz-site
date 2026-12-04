@@ -1,5 +1,7 @@
-// Receives form submissions from the site and saves them to the Orbit CRM (lead_form segment).
+// Receives form submissions from the site, saves them to the Orbit CRM (lead_form segment)
+// and emails every answer to the team inbox.
 import { syncFormToCrm } from '@/lib/crmSync'
+import { sendLeadEmail } from '@/lib/leadEmail'
 
 const SOURCES = /^[a-z0-9_-]{1,40}$/
 const MAX_FIELD = 2000
@@ -23,11 +25,13 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ ok: false, error: 'invalid_email' }, { status: 400 })
   }
-  try {
-    const id = await syncFormToCrm(source, email, fields)
-    return Response.json({ ok: true, id })
-  } catch (err) {
-    console.error('crm-lead sync failed', err)
-    return Response.json({ ok: false, error: 'crm_unavailable' }, { status: 502 })
-  }
+  // Save to the CRM and email the team at the same time. One failing never blocks the other,
+  // and the lead only sees an error when both fail.
+  const [crm, mail] = await Promise.allSettled([syncFormToCrm(source, email, fields), sendLeadEmail(source, email, fields)])
+  if (crm.status === 'rejected') console.error('crm-lead sync failed', crm.reason)
+  if (mail.status === 'rejected') console.error('crm-lead email failed', mail.reason)
+  const saved = crm.status === 'fulfilled'
+  const emailed = mail.status === 'fulfilled'
+  if (!saved && !emailed) return Response.json({ ok: false, error: 'crm_unavailable' }, { status: 502 })
+  return Response.json({ ok: true, id: saved ? crm.value : null, saved, emailed })
 }

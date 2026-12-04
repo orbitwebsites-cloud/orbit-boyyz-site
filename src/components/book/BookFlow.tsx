@@ -14,7 +14,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { buildCalendlyUrl } from '@/components/qualify/calendly'
 import { looksLikeEmail, useEmailCheck } from '@/components/qualify/shared'
 import { OrbitMark } from '@/components/ui/Logo'
-import { BOOK_CALENDLY_URL, BOOK_FORM_ENDPOINT } from '@/content/bookConfig'
+import { BOOK_CALENDLY_URL } from '@/content/bookConfig'
 import { marketingBookFlow, type BookAnswerKey, type BookFlowConfig } from '@/content/bookFlow'
 import { site } from '@/content/siteInfo'
 import { gsap, useGSAP } from '@/lib/agencyMotion'
@@ -200,26 +200,14 @@ export default function BookFlow({ flow = marketingBookFlow }: { flow?: BookFlow
           details: `Booked through ${flow.path}. ${summary(answers, flow)}`,
           ...(src ? { link_source: src } : {}),
         }
-        const inbox: Record<string, string> = {
-          _subject: `${flow.subject}: ${answers.business.trim()}`,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: email,
-          name: answers.name.trim(),
-          business: answers.business.trim(),
-          [labels.owner]: answers.owner,
-          [labels.spending]: answers.spending,
-          [labels.need]: answers.need,
-          phone: answers.phone.trim(),
-          email,
-          email_check: emailCheckLabel(check),
-          'anything we should know': answers.notes.trim() || '(left blank)',
-          'how did you hear about us': answers.heard.trim() || '(left blank)',
-          ...(src ? { 'link source': src } : {}),
-        }
-        const post = (url: string, body: unknown) =>
-          fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-        await Promise.allSettled([post('/api/crm-lead', { source: flow.crmSource, fields: crmFields }), post(BOOK_FORM_ENDPOINT, inbox)])
+        // One request: the server saves to the CRM and emails the answers. The time limit
+        // keeps a slow network from leaving the form stuck on "sending".
+        await fetch('/api/crm-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ source: flow.crmSource, fields: crmFields }),
+          signal: AbortSignal.timeout(15000),
+        }).catch(() => null)
         posthog.capture('booking_intake_submitted', { flow: flow.id, need: answers.need, decision_maker: answers.owner, spending_now: answers.spending })
       }
       goTo(SCHEDULE)

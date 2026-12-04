@@ -10,7 +10,6 @@ import posthog from 'posthog-js'
 import { useRef, useState, type FormEvent } from 'react'
 import { looksLikeEmail, useEmailCheck } from '@/components/qualify/shared'
 import { OrbitMark } from '@/components/ui/Logo'
-import { BOOK_FORM_ENDPOINT } from '@/content/bookConfig'
 import { site } from '@/content/siteInfo'
 import { emailCheckLabel } from '@/lib/emailCheck'
 
@@ -120,29 +119,15 @@ export function LeadInfoForm() {
           details: `Sent in through /start (no call booked). ${summary}`,
           ...(src ? { link_source: src } : {}),
         }
-        const inbox: Record<string, string> = {
-          _subject: `New lead from ${a.name.trim()} (${a.business.trim()})`,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: email,
-          business: a.business.trim(),
-          name: a.name.trim(),
-          'what they do': a.trade.trim(),
-          area: a.area.trim() || '(left blank)',
-          phone: a.phone.trim(),
-          email,
-          'has a website': a.website || '(left blank)',
-          'wants help with': help || '(left blank)',
-          'best way to reach': a.contact || '(left blank)',
-          'anything else': a.notes.trim() || '(left blank)',
-          email_check: emailCheckLabel(check),
-          ...(src ? { 'link source': src } : {}),
-        }
-        const post = (url: string, body: unknown) =>
-          fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-        const [crm, mail] = await Promise.allSettled([post('/api/crm-lead', { source: 'start', fields: crmFields }), post(BOOK_FORM_ENDPOINT, inbox)])
-        const ok = (r: PromiseSettledResult<Response>) => r.status === 'fulfilled' && r.value.ok
-        if (!ok(crm) && !ok(mail)) {
+        // One request: the server saves to the CRM and emails the answers. The time limit
+        // keeps a slow network from leaving the form stuck on "sending".
+        const saved = await fetch('/api/crm-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ source: 'start', fields: crmFields }),
+          signal: AbortSignal.timeout(15000),
+        }).catch(() => null)
+        if (!saved?.ok) {
           setError('That didn’t go through. Your answers are still here. Check your connection and try again.')
           return
         }
