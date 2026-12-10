@@ -3,7 +3,7 @@ export const HOME_QUESTIONS: [string, string][] = [
   ["Who am I talking to?", "The people who do the work. There is no sales handoff."],
   ["What do you actually do?", "Two things. We manage ads for home-service businesses, including the page and the text follow-up that books the estimate. And we generate cold leads for teams doing outreach. We also build websites."],
   ["How do you charge for booked estimates?", "Per booking to start. When the bookings add up to more than a flat fee would cost you, we move you to a monthly retainer."],
-  ["How does cold lead generation pricing work?", "$0.20 per lead. Plans start at 10,000 new leads a month, so the smallest plan is $2,000 a month."],
+  ["How does cold lead generation pricing work?", "Christmas pricing: $0.10 per verified lead, normally $0.20, for plans started by January 15, 2027. Plans start at 20,000 leads a month, so the smallest plan is $2,000 a month. From 50,000 a month it is $0.08 a lead."],
   ["Do you take my ad budget?", "No. Ads run in your own account and you pay Meta directly. We never hold your ad spend."],
   ["How do leads agree to be texted?", "Your form has a consent box. Nobody gets a text unless they ticked it."],
 ];

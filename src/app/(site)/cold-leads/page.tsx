@@ -11,12 +11,12 @@ const PATH = '/cold-leads'
 export const metadata = pageMeta({
   title: 'Cold Lead Generation for Outreach Teams',
   description:
-    'New leads every month for cold email, calls and texts. Built from Google Maps and each business’s own website, every email verified. $0.20 a lead, plans from 10,000 a month.',
+    'New leads every month for cold email, calls and texts. Built from Google Maps and each business’s own website, every email verified. Christmas pricing: $0.10 a lead (normally $0.20), plans from 20,000 a month.',
   path: PATH,
 })
 
 const QUESTIONS: [string, string][] = [
-  ['How much does it cost?', '$0.20 per lead. Plans start at 10,000 new leads a month, so the smallest plan is $2,000 a month.'],
+  ['How much does it cost?', 'Christmas pricing: $0.10 per verified lead, normally $0.20, for plans started by January 15, 2027. Plans start at 20,000 leads a month, so the smallest plan is $2,000 a month. From 50,000 a month it is $0.08 a lead.'],
   ['Where do the leads come from?', 'Each list is built when you ask for it, from Google Maps listings and each business’s own website.'],
   ['Are the emails verified?', 'Every email is checked with a verification service before the sheet ships. Only “valid” counts as verified.'],
   ['What is in each row?', 'Company, owner name and title where public sources show them, verified email, business phone, website, city and state, Google rating and review count.'],
