@@ -15,7 +15,7 @@ import { faqSchema, jsonLd, pageMeta, pageSchema } from '@/lib/seo'
 export const metadata = pageMeta({
   title: 'Pricing: Ads Management, Cold Leads and Websites',
   description:
-    'OrbitBoyzz pricing: ads management per booking then a retainer, cold leads at $0.20 each from 10,000 a month, a website base plan at $200–$500/mo, builds from $3,500, optional care $300–$500/mo.',
+    'OrbitBoyzz pricing: ads management per booking then a retainer, cold leads at $0.10 each (Christmas pricing, normally $0.20) from 20,000 a month, a website base plan at $200–$500/mo, builds from $3,500, optional care $300–$500/mo.',
   path: '/pricing',
 })
 
@@ -77,7 +77,7 @@ export default function PricingPage() {
             Pricing for ads, leads and websites, <span className="serif-accent text-accent">no surprises.</span>
           </>
         }
-        lead="OrbitBoyzz pricing: ads management is paid per booking, then on a monthly retainer once that costs you less. Cold leads are $0.20 each, with plans from 10,000 a month. For websites, the base plan is $200–$500 a month with the website and local SEO included; to buy outright, launch builds are quoted on a free call and built in a 7-day sprint, premium builds start at $3,500, and AI operations builds run $5,000–$15,000+ with an optional $750–$2,500/mo retainer. Care plans are optional, $300–$500/mo after launch. 50% reserves your build; you approve the finished site before paying the rest."
+        lead="OrbitBoyzz pricing: ads management is paid per booking, then on a monthly retainer once that costs you less. Cold leads are $0.10 each on Christmas pricing (normally $0.20) for plans started by January 15, 2027, with plans from 20,000 a month and $0.08 each from 50,000. For websites, the base plan is $200–$500 a month with the website and local SEO included; to buy outright, launch builds are quoted on a free call and built in a 7-day sprint, premium builds start at $3,500, and AI operations builds run $5,000–$15,000+ with an optional $750–$2,500/mo retainer. Care plans are optional, $300–$500/mo after launch. 50% reserves your build; you approve the finished site before paying the rest."
       />
 
       <MarketingPricing />
