@@ -6,7 +6,7 @@ import { site } from '@/content/siteInfo'
 // /book: where every "Book a free call" button on the site leads (site.booking),
 // and the link in our cold emails. One question first, ads or leads, then the
 // matching booking flow: /book-ads (ads management) or /book-leads (cold leads).
-// Facts only, as on /pricing: ads are paid per booking, cold leads $0.20 each.
+// Facts only, as on /pricing: ads are paid per booking, cold leads $0.10 each on Christmas pricing (normally $0.20) until January 15, 2027.
 // Standalone: outside the (site) route group, so none of the site's preloader,
 // nav, footer, dock or cursor is rendered or shipped here.
 // SEO: noindex,nofollow with no canonical; excluded from sitemap.xml in app/sitemap.ts.
@@ -32,7 +32,7 @@ const choices = [
     href: '/book-leads',
     key: 'B',
     title: 'Leads for cold outreach',
-    note: 'Verified leads for your outbound team, $0.20 each, plans from 10,000 a month.',
+    note: 'Verified leads for your outbound team, 50% off for Christmas: $0.10 each (normally $0.20), plans from 20,000 a month.',
   },
 ] as const
 
