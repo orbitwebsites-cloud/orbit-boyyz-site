@@ -1,6 +1,7 @@
 // Copy and settings for the two booking flows (src/components/book/BookFlow.tsx):
 // three quick questions, contact details, then the calendar.
-// - /book: the marketing call every "Book a free call" button on the site leads to.
+// - /book: asks ads or leads, then sends the visitor to /book-ads or /book-leads.
+// - /book-ads: the marketing (ads management) call.
 // - /book-leads: the lead-list call for outbound agencies (leads.orbitboyzz.com
 //   and the old /qualify and /sample links all end up here).
 // - /book-website: the website call, for businesses we call or text about a new
@@ -74,8 +75,8 @@ const sharedFaqs = {
 
 export const marketingBookFlow: BookFlowConfig = {
   id: 'marketing',
-  path: '/book',
-  storageKey: 'orbit-book-v2',
+  path: '/book-ads',
+  storageKey: 'orbit-book-v3',
   crmSource: 'book',
   subject: 'Marketing call',
   category: null,
@@ -86,7 +87,7 @@ export const marketingBookFlow: BookFlowConfig = {
       key: 'need',
       label: 'What do you need more of?',
       hint: 'Pick the closest. We will get into the details on the call.',
-      options: ['Booked jobs from my ads', 'Leads for cold outreach', 'Both', 'Not sure yet'],
+      options: ['Booked jobs from my ads', 'Both ads and cold leads', 'Not sure yet'],
     },
   ],
   answerLabels: { owner: 'decides on marketing', spending: 'spending on ads or outreach now', need: 'needs more of' },
