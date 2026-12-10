@@ -211,7 +211,7 @@ export const roi = {
 export const faqs = [
   { q: 'What does OrbitBoyzz do?', a: 'Two things first. We manage ads for home-service businesses, including the landing page and the text follow-up that books the estimate. And we generate cold leads for teams doing outreach. We also build websites.' },
   { q: 'How do you charge for ads management?', a: 'Per booking to start. When the bookings add up to more than a flat fee would cost you, we move you to a monthly retainer. Ads run in your own account and you pay Meta directly.' },
-  { q: 'How much does cold lead generation cost?', a: '$0.20 per lead. Plans start at 10,000 new leads a month, so the smallest plan is $2,000 a month.' },
+  { q: 'How much does cold lead generation cost?', a: 'Christmas pricing: $0.10 per verified lead, normally $0.20, for plans started by January 15, 2027. Plans start at 20,000 leads a month, so the smallest plan is $2,000 a month. From 50,000 a month it is $0.08 a lead.' },
   { q: 'Why hand-coded Next.js instead of a free website builder?', a: 'Speed, security and zero platform limitations. Free builders load heavy scripts and plugins that slow your site and hurt your mobile score. Hand-coded Next.js is lean, fast and built to rank — and you own it.' },
   { q: 'How long does it take to launch?', a: 'A launch build runs on a seven-day sprint once scope and direction are clear. Larger premium or AI projects are scoped on the call with a timeline you agree to before paying anything.' },
   { q: 'How does payment work?', a: '50% reserves your build and starts the sprint. You approve the finished site before paying the remaining 50%. Monthly care plans are optional and begin only after launch.' },

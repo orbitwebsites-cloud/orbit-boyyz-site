@@ -54,7 +54,7 @@ export const legacyPageMeta: Record<string, { title: string; description: string
   '/': {
     title: 'OrbitBoyzz | Ads Management and Cold Lead Generation in NJ',
     description:
-      'Ads management that ends in booked estimates, and cold lead generation at $0.20 a lead for outreach teams. Plainsboro, NJ. We also build websites.',
+      'Ads management that ends in booked estimates, and cold lead generation at $0.10 a lead (Christmas pricing) for outreach teams. Plainsboro, NJ. We also build websites.',
   },
   // Only feed sitemap.ts: the rendered title and description come from pageMeta in each route's page.tsx.
   '/ads-management': {
@@ -63,7 +63,7 @@ export const legacyPageMeta: Record<string, { title: string; description: string
   },
   '/cold-leads': {
     title: 'Cold Lead Generation for Outreach Teams',
-    description: 'New verified leads every month for cold email, calls and texts. $0.20 a lead, plans from 10,000 a month.',
+    description: 'New verified leads every month for cold email, calls and texts. Christmas pricing: $0.10 a lead (normally $0.20), plans from 20,000 a month.',
   },
   '/website': {
     title: 'Website Design for New Jersey Home-Service Businesses',

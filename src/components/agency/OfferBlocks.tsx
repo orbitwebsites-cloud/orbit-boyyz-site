@@ -21,9 +21,9 @@ const ADS_STEPS = [
 ];
 
 const LEAD_TERMS = [
-  ["$0.20", "per lead"],
-  ["10,000+", "new leads every month, minimum plan"],
-  ["$2,000", "a month to start (10,000 × $0.20)"],
+  ["$0.10", "per lead, Christmas pricing (normally $0.20)"],
+  ["20,000+", "new leads every month, minimum plan"],
+  ["$2,000", "a month to start (20,000 × $0.10)"],
 ] as const;
 
 /** Ads management pricing: per booking first, retainer later. */
@@ -140,9 +140,9 @@ export function MarketingPricing() {
         </article>
         <article data-reveal className="flex flex-col rounded-[2rem] border border-line-strong p-7 md:p-10">
           <p className="alabel text-accent">Cold lead generation</p>
-          <h2 className="mt-6 font-serif text-[clamp(2.2rem,4vw,3.4rem)] italic leading-none tracking-[-0.02em]">$0.20 per lead</h2>
+          <h2 className="mt-6 font-serif text-[clamp(2.2rem,4vw,3.4rem)] italic leading-none tracking-[-0.02em]">$0.10 per lead</h2>
           <p className="mt-4 max-w-[42ch] flex-1 text-[15px] leading-relaxed text-muted">
-            Plans start at 10,000 new leads a month, which is $2,000 a month.
+            Christmas pricing, normally $0.20, for plans started by January 15, 2027. Plans start at 20,000 new leads a month, which is $2,000 a month, and drop to $0.08 a lead from 50,000.
           </p>
           <TransitionLink href="/cold-leads" className="mt-8 self-start text-[15px] underline decoration-1 underline-offset-[6px]">
             How cold lead generation works →

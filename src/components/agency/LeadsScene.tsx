@@ -4,19 +4,19 @@ import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/agencyMotion";
 import { BookButton } from "./BookButton";
 
-const MIN_LEADS = 10_000;
+const MIN_LEADS = 20_000;
 const DOTS = 200; // each dot stands for 50 leads
 const format = (n: number) => Math.round(n).toLocaleString("en-US");
 
 const TERMS = [
-  ["$0.20", "per lead"],
-  ["10,000+", "new leads every month, minimum plan"],
-  ["$2,000", "a month to start (10,000 × $0.20)"],
+  ["$0.10", "per lead, Christmas pricing (normally $0.20)"],
+  ["20,000+", "new leads every month, minimum plan"],
+  ["$2,000", "a month to start (20,000 × $0.10)"],
 ];
 
 /**
  * Pinned scene for the cold lead generation offer: a month's minimum order
- * fills in dot by dot while the counter runs up to 10,000.
+ * fills in dot by dot while the counter runs up to 20,000.
  */
 export function LeadsScene() {
   const root = useRef<HTMLDivElement>(null);

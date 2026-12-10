@@ -14,7 +14,7 @@
 //   event's availability, BOOK_CALENDLY_URL in bookConfig.ts).
 // - Ads management is paid per booking, then a monthly retainer once that costs
 //   the client less. Ads run in the client's own account; we never hold ad spend.
-// - Cold leads are $0.20 each, plans from 10,000 a month. There is no free sample.
+// - Cold leads are $0.10 each on Christmas pricing (normally $0.20, until January 15, 2027), plans from 20,000 a month. There is no free sample.
 // - /book-leads follows the leads site's rules (top of content/leads.ts): no
 //   prices, guarantees or results promises. The price is given on the call.
 // - Never add testimonials, reviews, ratings, client logos, client counts or results.
@@ -114,7 +114,7 @@ export const marketingBookFlow: BookFlowConfig = {
       items: [
         ['Per booking', 'Ads management starts on pay per booking. No booked estimates, nothing owed to us.'],
         ['Your account', 'Ads run in your own ad account and you pay Meta directly. We never hold your ad budget.'],
-        ['$0.20 a lead', 'Cold leads are $0.20 each, with plans from 10,000 new leads a month.'],
+        ['$0.10 a lead', 'Christmas pricing: cold leads are $0.10 each (normally $0.20) for plans started by January 15, 2027, with plans from 20,000 new leads a month.'],
       ],
     },
     straight: {
@@ -132,7 +132,7 @@ export const marketingBookFlow: BookFlowConfig = {
         sharedFaqs.when,
         {
           q: 'What does it cost if I go ahead?',
-          a: 'Ads management is paid per booking to start, then a monthly retainer once that costs you less. Cold leads are $0.20 each, with plans from 10,000 a month.',
+          a: 'Ads management is paid per booking to start, then a monthly retainer once that costs you less. Cold leads are $0.10 each on Christmas pricing (normally $0.20), with plans from 20,000 a month.',
           link: { href: '/pricing', label: 'See our published prices' },
         },
         { q: 'Do you take my ad budget?', a: 'No. Ads run in your own account and you pay Meta directly.' },
@@ -156,7 +156,7 @@ export const leadsBookFlow: BookFlowConfig = {
       key: 'need',
       label: 'How many new leads do you need a month?',
       hint: 'A rough number is fine. We will get into the niche and the area on the call.',
-      options: ['Under 10,000', '10,000 to 25,000', '25,000 to 50,000', 'More than 50,000', 'Not sure yet'],
+      options: ['Under 20,000', '20,000 to 50,000', '50,000 to 100,000', 'More than 100,000', 'Not sure yet'],
     },
   ],
   answerLabels: { owner: 'decides on lead data', spending: 'buying leads now', need: 'leads needed a month' },
