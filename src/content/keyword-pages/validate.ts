@@ -56,7 +56,7 @@ export function validateKeywordPages() {
     }
   }
 
-  const known = new Set<string>([...Object.keys(legacyPageMeta), ...blogPosts.map((p) => `/blog/${p.slug}`), '/book'])
+  const known = new Set<string>([...Object.keys(legacyPageMeta), ...blogPosts.map((p) => `/blog/${p.slug}`), '/book', '/book-ads'])
   const postSlugs = new Set(blogPosts.map((p) => p.slug))
 
   for (const { path, page, nj } of keywordRoutes) {
