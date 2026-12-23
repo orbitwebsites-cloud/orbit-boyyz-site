@@ -24,7 +24,8 @@
 // wantsMarkdown() is copied verbatim from the old file. In MARKDOWN_PAGES, '/',
 // '/about', '/contact' and '/developers' are hand-maintained; '/privacy',
 // '/faq', '/services' and '/pricing' are built from src/content (the same
-// data the HTML pages render), so they cannot drift from the pages. The
+// data the HTML pages render), so they cannot drift from the pages, except the
+// ads and cold leads sections, which are hand-maintained here. The
 // keyword landing pages (src/content/keyword-pages) are added from their
 // content files by lib/keyword-markdown, the same way.
 import { NextResponse, type NextRequest } from 'next/server'
@@ -76,44 +77,74 @@ function bullets(items: readonly string[]) {
   return items.map((item) => `- ${item}`).join('\n')
 }
 
+// The two main offers, shared by '/', '/services' and '/pricing'. Same facts as
+// the /ads-management and /cold-leads pages: change them together.
+const adsManagement = [
+  '## Ads management',
+  'For home-service businesses in New Jersey, especially kitchen, bath, basement and window remodelers. We run the ads, build the landing page, and text every lead until an estimate is on the calendar.',
+  bullets([
+    'Pay per booked estimate to start. No bookings, nothing owed to us.',
+    'When that adds up to more than a flat fee would, you move to a monthly retainer.',
+    'Ads run in your own account and you pay Meta directly.',
+    'Every lead ticks a consent box before we text them.',
+    'We report booked estimates, not clicks.',
+  ]),
+  `Details: ${ORIGIN}/ads-management`,
+]
+const coldLeads = [
+  '## Cold lead generation',
+  'For teams doing cold outreach. New leads every month, built around who you sell to, from Google Maps listings and each business’s own website. Every email is checked with a verification service.',
+  bullets([
+    'Normally $0.20 per lead. Christmas pricing: $0.10 per lead for plans started by January 15, 2027.',
+    'Plans start at 20,000 leads a month ($2,000 a month at the Christmas price).',
+    'From 50,000 leads a month: $0.08 per lead.',
+  ]),
+  `Details: ${ORIGIN}/cold-leads`,
+]
+
 const MARKDOWN_PAGES: Record<string, () => string> = {
-  '/': () => `# OrbitBoyzz / Orbit Websites
+  '/': () =>
+    markdown([
+      '# OrbitBoyzz',
+      'Marketing that ends in booked jobs. OrbitBoyzz is a marketing agency in Plainsboro, New Jersey. It manages ads for NJ home-service businesses and generates cold leads for teams doing cold outreach. It also builds websites.',
+      ...adsManagement,
+      ...coldLeads,
+      '## Websites',
+      'Hand-coded websites with local SEO for New Jersey home-service businesses. The base plan is $200–$500 a month; premium builds start at $3,500.',
+      `Details: ${ORIGIN}/website`,
+      '## Learn more',
+      bullets([
+        `[Pricing](${ORIGIN}/pricing)`,
+        `[Services](${ORIGIN}/services)`,
+        `[About](${ORIGIN}/about)`,
+        `[FAQ](${ORIGIN}/faq)`,
+        `[Contact](${ORIGIN}/contact)`,
+        `[Book a free call](${ORIGIN}/book)`,
+        `[Developer / API docs](${ORIGIN}/developers)`,
+        `[Full LLM index](${ORIGIN}/llms.txt)`,
+      ]),
+    ]),
+  '/about': () => `# About OrbitBoyzz
 
-Plainsboro, NJ web design and AI operations studio building custom local
-business websites, lead intake systems, booking flows, and proposal
-automation for Central New Jersey service businesses.
+OrbitBoyzz is a Plainsboro, New Jersey marketing agency. We manage ads for
+home-service businesses and generate cold leads for outreach teams. You talk
+to the people doing the work, not a sales floor.
 
-## Direct answer
+We started as Orbit Websites, and we still build websites the same way:
+hand-coded, with no templates or plugins.
 
-Orbit Websites builds custom websites and AI operations systems for local
-businesses that need more calls, quote requests, bookings, and qualified
-leads. Launch builds are quoted on a free call, premium builds start at
-$3,500, and AI operations systems run $5,000-$15,000+.
+We are a new brand. We do not invent case studies or reviews.
 
-## Learn more
-
-- [About](${ORIGIN}/about)
-- [Services](${ORIGIN}/services)
-- [Pricing](${ORIGIN}/pricing)
-- [Developer / API docs](${ORIGIN}/developers)
-- [Contact](${ORIGIN}/contact)
-- [Full LLM index](${ORIGIN}/llms.txt)
-`,
-  '/about': () => `# About Orbit Websites
-
-Orbit Websites — also known as OrbitBoyzz — is a Plainsboro, New Jersey web
-design and AI operations studio serving Plainsboro, Princeton, West Windsor
-Township, and Central New Jersey.
-
-We hand-code every site (no templates, no plugins) so it stays fast, secure,
-and built to rank locally. We also build AI intake, booking, and proposal
-automation for local service businesses.
+Based in Plainsboro, NJ and serving Central New Jersey, including Princeton,
+West Windsor, Ewing, Hamilton, Lawrence, Hopewell, Trenton, Robbinsville,
+East Windsor and Bordentown.
 
 - [Homepage](${ORIGIN}/)
-- [Services](${ORIGIN}/services)
+- [Ads management](${ORIGIN}/ads-management)
+- [Cold lead generation](${ORIGIN}/cold-leads)
 - [Contact](${ORIGIN}/contact)
 `,
-  '/contact': () => `# Contact Orbit Websites
+  '/contact': () => `# Contact OrbitBoyzz
 
 Book a free 30-minute call, or reach us directly:
 
@@ -121,10 +152,10 @@ Book a free 30-minute call, or reach us directly:
 - Email: alex@orbitboyzz.com
 - Book a call: ${ORIGIN}/book
 
-You talk directly with the people building your site.
+You talk directly with the people doing the work.
 
 - [Homepage](${ORIGIN}/)
-- [Get a quote](${ORIGIN}/quote)
+- [Get a website quote](${ORIGIN}/quote)
 `,
   // Built from src/content/legal.ts, the same exports app/privacy/page.tsx renders.
   '/privacy': () =>
@@ -138,39 +169,43 @@ You talk directly with the people building your site.
   // Built from tiers + carePlans in src/content/site.ts (the /pricing page's data).
   '/pricing': () =>
     markdown([
-      '# Pricing — Orbit Websites',
-      `## ${basePlan.name}`,
+      '# Pricing — OrbitBoyzz',
+      ...adsManagement,
+      ...coldLeads,
+      `## Website: ${basePlan.name}`,
       `${basePlan.price} · ${basePlan.meta}`,
       basePlan.copy,
       bullets(basePlan.features),
-      ...tiers.flatMap((t) => [`## ${t.name}`, `${t.price} · ${t.meta}`, t.copy, bullets(t.features)]),
-      '## Care Plans (optional)',
+      ...tiers.flatMap((t) => [`## Website: ${t.name}`, `${t.price} · ${t.meta}`, t.copy, bullets(t.features)]),
+      '## Website Care Plans (optional)',
       'Month to month, only after launch.',
       ...carePlans.flatMap((p) => [`### ${p.name} — ${p.price}/mo`, p.copy, bullets(p.features)]),
-      `Full pricing reference: ${ORIGIN}/pricing.md\nEstimate your own project: ${ORIGIN}/quote (or POST ${ORIGIN}/api/quote-estimate)`,
+      `Full pricing reference: ${ORIGIN}/pricing.md\nEstimate a website project: ${ORIGIN}/quote (or POST ${ORIGIN}/api/quote-estimate)`,
     ]),
   // Built from services in src/content/site.ts.
   '/services': () =>
     markdown([
-      '# Services — Orbit Websites',
+      '# Services — OrbitBoyzz',
+      ...adsManagement,
+      ...coldLeads,
       ...services.flatMap((s) => [`## ${s.title}`, s.copy, bullets(s.bullets)]),
-      bullets([`[Pricing](${ORIGIN}/pricing)`, `[Get a quote](${ORIGIN}/quote)`]),
+      bullets([`[Pricing](${ORIGIN}/pricing)`, `[Get a website quote](${ORIGIN}/quote)`]),
     ]),
   // Built from faqs in src/content/site.ts (the /faq page's questions).
   '/faq': () =>
     markdown([
-      '# Frequently Asked Questions — Orbit Websites',
+      '# Frequently Asked Questions — OrbitBoyzz',
       ...faqs.flatMap((f) => [`## ${f.q}`, f.a]),
       bullets([`[Pricing](${ORIGIN}/pricing)`, `[Contact](${ORIGIN}/contact)`]),
     ]),
-  '/developers': () => `# Developer & API Docs — Orbit Websites
+  '/developers': () => `# Developer & API Docs — OrbitBoyzz
 
-OrbitBoyzz / Orbit Websites publishes a small, unauthenticated JSON API.
+OrbitBoyzz publishes a small, unauthenticated JSON API.
 Full machine-readable definition: ${ORIGIN}/openapi.json
 
 ## Endpoints
 
-- POST /api/quote-estimate — compute a project price range
+- POST /api/quote-estimate — compute a website project price range
 - GET /api/health — liveness check
 
 ## Example
