@@ -242,8 +242,8 @@ export const NOINDEX_ROUTES: ReadonlySet<string> = new Set(['/project-brief', '/
 export const organization = {
   '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': `${ORIGIN}/#organization`,
-  name: 'Orbit Websites',
-  alternateName: ['OrbitBoyzz', 'Orbit Boyzz', 'ORBIT Websites', 'OrbitBoyzz Websites'],
+  name: 'OrbitBoyzz',
+  alternateName: ['Orbit Websites', 'Orbit Boyzz', 'ORBIT Websites', 'OrbitBoyzz Websites'],
   description:
     'OrbitBoyzz, formerly Orbit Websites, is a marketing agency in Plainsboro, New Jersey. It manages ads for NJ home-service businesses, paid per booked estimate, and generates cold leads for teams doing cold outreach. It also builds websites.',
   url: `${ORIGIN}/`,
@@ -373,7 +373,7 @@ export const organization = {
     },
     {
       '@type': 'CommunicateAction',
-      name: 'Call Orbit Websites',
+      name: 'Call OrbitBoyzz',
       target: 'tel:+16096628052',
     },
   ],
@@ -386,8 +386,8 @@ export const organization = {
 export const website = {
   '@type': 'WebSite',
   '@id': `${ORIGIN}/#website`,
-  name: 'Orbit Websites',
-  alternateName: 'OrbitBoyzz',
+  name: 'OrbitBoyzz',
+  alternateName: 'Orbit Websites',
   url: `${ORIGIN}/`,
   publisher: { '@id': `${ORIGIN}/#organization` },
 }
@@ -567,7 +567,7 @@ export function graphFor(route: string) {
     graph.push({
       '@type': 'ContactPage',
       '@id': `${ORIGIN}/contact#contactpage`,
-      name: 'Contact Orbit Websites',
+      name: 'Contact OrbitBoyzz',
       url: `${ORIGIN}/contact`,
       mainEntity: { '@id': `${ORIGIN}/#organization` },
       description:
@@ -831,7 +831,7 @@ export function graphFor(route: string) {
     graph.push({
       '@type': 'WebAPI',
       '@id': `${ORIGIN}/developers#api`,
-      name: 'OrbitBoyzz / Orbit Websites API',
+      name: 'OrbitBoyzz API',
       url: `${ORIGIN}/developers`,
       documentation: `${ORIGIN}/openapi.json`,
       provider: { '@id': `${ORIGIN}/#organization` },
@@ -843,7 +843,7 @@ export function graphFor(route: string) {
     graph.push({
       '@type': 'Blog',
       '@id': `${ORIGIN}/blog#blog`,
-      name: 'Orbit Websites Blog',
+      name: 'OrbitBoyzz Blog',
       url: `${ORIGIN}/blog`,
       publisher: { '@id': `${ORIGIN}/#organization` },
       blogPost: blogPosts.map((p) => ({

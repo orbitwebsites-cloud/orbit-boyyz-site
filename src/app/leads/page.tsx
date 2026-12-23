@@ -57,8 +57,8 @@ const schema = {
       provider: {
         '@type': 'Organization',
         '@id': 'https://orbitboyzz.com/#organization',
-        name: 'Orbit Websites',
-        alternateName: ['Orbit Boyzz', 'OrbitBoyzz'],
+        name: 'OrbitBoyzz',
+        alternateName: ['Orbit Boyzz', 'Orbit Websites'],
         url: 'https://orbitboyzz.com/',
         email: leadsContact.email,
       },

@@ -3,7 +3,7 @@ import { NOINDEX_ROUTES, ORIGIN, legacyPageMeta } from './legacy-seo'
 import { jsonLd } from './seo'
 
 // The 1200x630 card from app/opengraph-image.tsx (the logo PNG stays the schema logo in legacy-seo).
-const OG_IMAGE = [{ url: `${ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: 'Orbit Websites' }]
+const OG_IMAGE = [{ url: `${ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: 'OrbitBoyzz' }]
 
 export function canonicalFor(route: string) {
   return route === '/' ? `${ORIGIN}/` : `${ORIGIN}${route}`
@@ -33,7 +33,7 @@ export function legacyMetadata(
       : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     openGraph: {
       type: article ? 'article' : 'website',
-      siteName: 'OrbitBoyzz / Orbit Websites',
+      siteName: 'OrbitBoyzz',
       title: meta.title,
       description: meta.description,
       url,
