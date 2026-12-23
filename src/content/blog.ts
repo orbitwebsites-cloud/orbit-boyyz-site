@@ -29,23 +29,23 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "is-orbitboyzz-the-same-as-orbit-websites",
     "title": "Is OrbitBoyzz the same as Orbit Websites?",
-    "description": "Yes. OrbitBoyzz is the domain and brand handle for Orbit Websites, a Plainsboro, NJ web design and AI operations studio.",
+    "description": "Yes. Orbit Websites is now OrbitBoyzz, a Plainsboro, NJ marketing agency for ads management and cold leads that also builds websites.",
     "published": "June 1, 2026",
-    "updated": "October 16, 2026",
+    "updated": "December 23, 2026",
     "audience": "People searching for OrbitBoyzz, Orbit Websites, or the orbitboyzz.com website",
     "takeaways": [
       "OrbitBoyzz and Orbit Websites refer to the same business.",
       "The official website is orbitboyzz.com.",
-      "OrbitBoyzz builds local business websites and AI operations systems in Plainsboro and Central New Jersey."
+      "OrbitBoyzz manages ads for NJ home-service businesses and generates cold leads for outreach teams. It also builds websites."
     ],
     "sections": [
       {
         "heading": "Direct answer",
-        "body": "Yes. OrbitBoyzz is the domain and brand handle for Orbit Websites. The official website is orbitboyzz.com, and the business serves Plainsboro, Princeton, West Windsor Township, and Central New Jersey. Orbit Boyzz, written with a space, is the same business. It also runs a lead data offer for outbound agencies at leads.orbitboyzz.com."
+        "body": "Yes. Orbit Websites is the name the business launched under, and it is now OrbitBoyzz. The official website is orbitboyzz.com, and the business serves Plainsboro, Princeton, West Windsor Township, and Central New Jersey. Orbit Boyzz, written with a space, is the same business. It also runs a lead data offer for outbound agencies at leads.orbitboyzz.com."
       },
       {
         "heading": "What OrbitBoyzz does",
-        "body": "OrbitBoyzz builds premium websites for local businesses and AI operations systems that automate intake, booking, pricing, quote requests, lead routing, and follow-up."
+        "body": "OrbitBoyzz has two main offers. It manages ads for New Jersey home-service businesses: it runs the ads, builds the landing page, and texts every lead until an estimate is on the calendar. It also generates cold leads for teams doing cold outreach. Websites and AI intake systems are still available."
       },
       {
         "heading": "How to contact OrbitBoyzz",

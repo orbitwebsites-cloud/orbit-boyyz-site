@@ -76,9 +76,9 @@ export const legacyPageMeta: Record<string, { title: string; description: string
       'Missed-call text-back, instant follow-up and booking for NJ HVAC companies. Orbit answers every lead so more calls become booked jobs. Free lead audit.',
   },
   '/orbitboyzz': {
-    title: 'OrbitBoyzz | Orbit Websites — Web Design Studio in Plainsboro, NJ',
+    title: 'OrbitBoyzz (formerly Orbit Websites) | Plainsboro, NJ Agency',
     description:
-      'OrbitBoyzz is the brand handle for Orbit Websites, a Plainsboro, NJ studio hand-coding fast, conversion-focused websites for local businesses.',
+      'OrbitBoyzz, formerly Orbit Websites, is a Plainsboro, NJ marketing agency: ads management for home-service businesses, cold lead generation and websites.',
   },
   // Only feeds sitemap.ts: the rendered title and description come from pageMeta in the route's page.tsx.
   '/about': {
@@ -245,7 +245,7 @@ export const organization = {
   name: 'Orbit Websites',
   alternateName: ['OrbitBoyzz', 'Orbit Boyzz', 'ORBIT Websites', 'OrbitBoyzz Websites'],
   description:
-    'Orbit Websites, also known as OrbitBoyzz, is a Plainsboro, New Jersey web design and AI operations studio building premium websites and automated intake, pricing, booking, and lead-routing systems for Central New Jersey local businesses.',
+    'OrbitBoyzz, formerly Orbit Websites, is a marketing agency in Plainsboro, New Jersey. It manages ads for NJ home-service businesses, paid per booked estimate, and generates cold leads for teams doing cold outreach. It also builds websites.',
   url: `${ORIGIN}/`,
   logo: OG_IMAGE,
   image: OG_IMAGE,
@@ -271,6 +271,10 @@ export const organization = {
   },
   areaServed: SERVICE_AREA,
   knowsAbout: [
+    'Facebook ads management for home-service businesses',
+    'Landing pages for ads',
+    'Lead follow-up by text',
+    'Cold lead generation',
     'Website design',
     'Local business website design',
     'Hand-coded Next.js websites',
@@ -285,8 +289,22 @@ export const organization = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Web Design Services',
+    name: 'Marketing and Web Design Services',
     itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Ads Management',
+        description:
+          'Ads for New Jersey home-service businesses, run in the client’s own ad account, with a landing page and text follow-up that books the estimate. Pay per booked estimate to start, then a monthly retainer.',
+        url: `${ORIGIN}/ads-management`,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Cold Lead Generation',
+        description:
+          'New leads every month for teams doing cold outreach, built around who they sell to, with every email checked by a verification service. Plans start at 20,000 leads a month.',
+        url: `${ORIGIN}/cold-leads`,
+      },
       {
         '@type': 'Offer',
         name: 'Launch Website Build',
@@ -540,7 +558,7 @@ export function graphFor(route: string) {
       url: `${ORIGIN}/orbitboyzz`,
       mainEntity: { '@id': `${ORIGIN}/#organization` },
       description:
-        'OrbitBoyzz is the official domain and brand handle for Orbit Websites, a Plainsboro, NJ web design and AI operations studio.',
+        'OrbitBoyzz, formerly Orbit Websites, is a Plainsboro, NJ marketing agency for ads management and cold lead generation. It also builds websites.',
     })
     // The page's "Direct answer" block shows this question and answer.
     graph.push(faqGraph('/orbitboyzz', 'faq', [orbitboyzzBrandFaq]))

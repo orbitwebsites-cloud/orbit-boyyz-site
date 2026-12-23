@@ -23,7 +23,7 @@ export default function OrbitBoyzzPage() {
             OrbitBoyzz is Orbit Websites, <span className="serif-accent text-accent">built in Plainsboro.</span>
           </>
         }
-        lead="OrbitBoyzz is the domain and brand handle for Orbit Websites. The official site is orbitboyzz.com. We build premium local business websites and AI operations systems for Plainsboro, Princeton, West Windsor Township, and Central New Jersey."
+        lead="Orbit Websites is the name we launched under. We are now OrbitBoyzz, a Plainsboro, NJ marketing agency. We manage ads for home-service businesses and generate cold leads for outreach teams, and we still build websites. The official site is orbitboyzz.com."
       >
         <div className="flex flex-wrap gap-3">
           <Button href={site.phoneHref} icon="phone">

@@ -759,7 +759,7 @@ export const legacyFaqs: Array<[question: string, answer: string]> = [
   ],
   [
     "Is OrbitBoyzz the same as Orbit Websites?",
-    "Yes. OrbitBoyzz is the domain and brand handle for Orbit Websites, a Plainsboro, NJ website design and performance studio."
+    "Yes. Orbit Websites is the name the business launched under. It is now OrbitBoyzz, a Plainsboro, NJ marketing agency that also builds websites."
   ],
   [
     "Where is Orbit Websites based?",
@@ -804,7 +804,7 @@ export const centralNjFaqs: Array<[string, string]> = [
 /** The brand question on /orbitboyzz: its "Direct answer" block and its FAQPage markup (lib/legacy-seo). */
 export const orbitboyzzBrandFaq: [question: string, answer: string] = [
   'Is OrbitBoyzz the same as Orbit Websites?',
-  'Yes. OrbitBoyzz and Orbit Websites refer to the same web design and AI operations business. OrbitBoyzz is the branded domain at orbitboyzz.com, while Orbit Websites is the service name used for custom websites, local SEO foundations, quote forms, booking flows, and AI employee systems. Orbit Boyzz, written with a space, is the same business, and it also runs a lead data offer for outbound agencies at leads.orbitboyzz.com.',
+  'Yes. Orbit Websites is the name the business launched under. It is now OrbitBoyzz, a Plainsboro, NJ marketing agency that manages ads for home-service businesses and generates cold leads for outreach teams. It also builds websites. Orbit Boyzz, written with a space, is the same business, and its lead lists for outbound agencies are at leads.orbitboyzz.com.',
 ]
 
 /** Old ServicesPreview cards (shown on /orbitboyzz). */
